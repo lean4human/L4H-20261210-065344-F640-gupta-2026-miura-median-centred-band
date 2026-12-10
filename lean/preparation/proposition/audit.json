@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The allowed m=n=1 rectangle is covered, and all larger positive rectangles follow the same finite-cell interpretation.",
+      "clause": "grid-domain-and-order",
+      "conclusion": "No dimension or coordinate is dropped from the source statement, and the target keeps the same rectangular orientation required for the antidiagonal comparison.",
+      "definitions": "Fin m × Fin n has exactly the m by n cells, and the coordinate increment in antidiagonal maps zero-based Fin coordinates to the paper's one-based i and j.",
+      "dependencies": "The coordinate correspondence uses only the source grid definition and the visible antidiagonal body in Target.lean.",
+      "hypotheses": "The target's dimension hypotheses exclude empty grids exactly as the source's positive rectangular grid does.",
+      "nonvacuity": "The one-cell constant-function instance witnesses that the quantified domain is inhabited at the smallest permitted dimensions.",
+      "quantifiers": "The target quantifies all natural m and n with 1 <= n and n <= m, matching the paper's m >= n >= 1 orientation and retaining a universal function quantifier.",
+      "scope_and_credit": "The scope is Gupta's rectangular-grid band question, credited to Gupta's post-Conjecture-4.6 paragraph rather than to the separate slowest-chain conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a grid dimension is one, adjacency reduces to the remaining path direction and the quantified edge condition remains well-defined.",
+      "clause": "lipschitz-hypothesis",
+      "conclusion": "The Lipschitz premise feeds the same universal band conclusion and introduces no reversal of the source's comparison direction.",
+      "definitions": "Adjacent is Manhattan distance one in the two Fin coordinates, and natAbs of the integer value difference is the integer absolute-value condition used by the source.",
+      "dependencies": "The check uses the paper's Proposition 4.2 description and the exact Adjacent and edge-bound definitions in the frozen target.",
+      "hypotheses": "The target allows every integer-valued function satisfying the edge bound, matching the source's integer 1-Lipschitz class rather than restricting to realizable origami heights.",
+      "nonvacuity": "Constant integer functions satisfy the edge premise on every permitted rectangle, so the hypothesis is not vacuous.",
+      "quantifiers": "For every pair of cells u and v, the target applies the bound whenever Adjacent u v holds, exactly expressing a unit edge bound on the full grid.",
+      "scope_and_credit": "The paper's origami reduction motivates this class, while the registered target correctly states the broader grid-function question and credits Gupta for the open band claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive t premise ensures the radius t - 1 is the intended nonnegative natural radius, including the t=1 exact-level band.",
+      "clause": "median-and-band-definition",
+      "conclusion": "The target's band expression is the direct Lean counterpart of cells whose value lies within t - 1 of a chosen median.",
+      "definitions": "IsMedian counts values strictly below and strictly above an integer k and bounds twice each count by m*n, while band counts cells with natAbs(f v - k) <= t - 1.",
+      "dependencies": "The identity between the source's informal median band and the target predicate relies on the frozen README definition and the exact visible Lean bodies.",
+      "hypotheses": "The finite cardinality m*n is the number of grid cells, so the two half-count inequalities faithfully express the stated integer median convention.",
+      "nonvacuity": "For a constant function, its constant value satisfies both median inequalities and the band count is the full grid at every positive t.",
+      "quantifiers": "The target universally quantifies kφ and ka subject to their respective median predicates, then universally quantifies every natural t with 1 <= t.",
+      "scope_and_credit": "The review preserves the source's median-centred termwise question and does not attribute the finite enumeration or the separate dispersion identity as a formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=1 the comparison concerns exact median levels, and at larger t it concerns the same integer-radius bands used in the source identity.",
+      "clause": "inequality-direction-and-scope",
+      "conclusion": "Writing the target as band(a,ka,t) <= band(phi,kphi,t) is exactly B_phi(t) >= B_a(t), so the direction is preserved.",
+      "definitions": "The left side is the antidiagonal a band and the right side is the arbitrary phi band, with the antidiagonal represented by the one-based coordinate sum.",
+      "dependencies": "The comparison is independent of the abstract nu-chain conjecture and of the already registered dispersion result, which are recorded only as related context.",
+      "hypotheses": "All source premises remain in force through the preceding dimension, Lipschitz, and median binders.",
+      "nonvacuity": "The one-cell case gives equality. A constant phi on any admissible grid gives a full-grid band at every positive t. The source confirms the inequality by finite enumeration and leaves the general proof open.",
+      "quantifiers": "The final target conclusion applies for every admissible function, every pair of integer medians, and every positive t, matching the source's all-band formulation.",
+      "scope_and_credit": "The source locator is Section 4, PDF page 16, lines 827-834 around the paragraph after Conjecture 4.6, and the sole proposer credited is Chakshu Gupta.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "515bba5cb8cc492bd557f9f3895e6664cf2137080bbe8f95f7eb998ebf037334",
+  "repository": "lean4human/L4H-20261210-065344-F640-gupta-2026-miura-median-centred-band",
+  "reviewer_operation": "site-review-yy7hqjShEQrz1PlkbKoVBCHJeHCTUFFIxfegah2gZ_4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper text supplies the grid domain, the integer 1-Lipschitz setting, the median-centred band definition, the B_phi(t) >= B_a(t) direction, and the explicit statement that a general proof remains open. The frozen README, publication response, and Target.lean contain all of those components with matching source coordinates.",
+  "source_digest": "8eb741e6991347f47ad8a6e2571ddccd7858e7f2f141b69c1813b639ddd8d2c1",
+  "target_id": "proposition"
+}

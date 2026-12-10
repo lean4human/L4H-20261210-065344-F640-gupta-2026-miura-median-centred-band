@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m$ and $n$ be integers with $m\\ge n\\ge 1$. The grid $G_{m,n}$ has cells $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$, with edges between horizontal or vertical neighbours.",
+      "id": "grid-domain-and-order",
+      "lean_fragment": "  ∀ (m n : ℕ), 1 ≤ n → n ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\varphi:G_{m,n}\\to\\mathbb{Z}$ satisfy $|\\varphi(u)-\\varphi(v)|\\le 1$ along every edge, and set $a(i,j)=i+j$.",
+      "id": "lipschitz-hypothesis",
+      "lean_fragment": "      (∀ u v, GuptaMedianBand.Adjacent u v → Int.natAbs (φ u - φ v) ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer median of a function $f$ on the grid is an integer $k$ such that at most half the cells have $f(v)<k$ and at most half have $f(v)>k$. For a positive integer $t$, put\n\n$$B_{f,k}(t)=\\#\\{v\\in G_{m,n}:|f(v)-k|\\le t-1\\}.$$",
+      "id": "median-and-band-definition",
+      "lean_fragment": "def GuptaMedianBand.IsMedian {m n : ℕ} (f : Fin m × Fin n → ℤ) (k : ℤ) : Prop :=\n  2 * (Finset.univ.filter (fun v => f v < k)).card ≤ m * n ∧\n    2 * (Finset.univ.filter (fun v => k < f v)).card ≤ m * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such grid and function $\\varphi$, is it true that for any integer median $k_\\varphi$ of $\\varphi$, any integer median $k_a$ of $a$, and every integer $t\\ge 1$,\n\n$$B_{\\varphi,k_\\varphi}(t)\\ge B_{a,k_a}(t)?$$",
+      "id": "inequality-direction-and-scope",
+      "lean_fragment": "        ∀ (t : ℕ), 1 ≤ t →\n          GuptaMedianBand.band (GuptaMedianBand.antidiagonal (m := m) (n := n)) ka t ≤\n            GuptaMedianBand.band φ kφ t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb2aa77cff0f9d9efd47a19312ff5c3549e28080",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement records the rectangular grid, integer 1-Lipschitz function, arbitrary integer medians, positive band width, and the requested comparison in a form that is equivalent to the paper's B_phi(t) >= B_a(t).",
+      "credit": "Chakshu Gupta is credited for the paragraph after Conjecture 4.6 in arXiv:2606.22614v2, with the paper's finite enumeration confirmation kept distinct from a proof of the general band inequality.",
+      "motivation": "Section 4 presents the median-centred band inequality as the termwise strengthening that would imply the dispersion bound, so the review checks that this independent open question is isolated from the stronger abstract-chain conjecture.",
+      "statement": "For every such grid and function $\\varphi$, is it true that for any integer median $k_\\varphi$ of $\\varphi$, any integer median $k_a$ of $a$, and every integer $t\\ge 1$,\n\n$$B_{\\varphi,k_\\varphi}(t)\\ge B_{a,k_a}(t)?$$",
+      "title": "Gupta’s median-centred band inequality on rectangular grids"
+    },
+    "zh": {
+      "contribution": "冻结题面明确给出矩形网格、整数值 1-Lipschitz 函数、任意整数中位数、正带宽以及比较方向，且与论文的 B_phi(t) >= B_a(t) 等价。",
+      "credit": "归功 Chakshu Gupta 在 arXiv:2606.22614v2 猜想 4.6 后段落提出该命题，并把论文的有限枚举确认与一般带不等式尚无证明的状态分开记录。",
+      "motivation": "论文第 4 节把中位数中心带不等式写成可推出离散度上界的逐带加强命题，因此本审核核对它是否独立于更强的抽象 ν 链猜想并准确保留开放范围。",
+      "statement": "对每个这样的网格和函数 $\\varphi$，任取 $\\varphi$ 的整数中位数 $k_\\varphi$ 和 $a$ 的整数中位数 $k_a$，是否对每个整数 $t\\ge 1$ 都有\n\n$$B_{\\varphi,k_\\varphi}(t)\\ge B_{a,k_a}(t)\\text{？}$$",
+      "title": "Gupta 的矩形网格中位数中心带不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065344-F640-gupta-2026-miura-median-centred-band",
+  "review_scope": {
+    "boundary_cases": "The positive-width hypothesis prevents natural subtraction underflow in t - 1, while m=n=1 and a constant function give a concrete admissible boundary instance with equal bands.",
+    "correspondence": {
+      "conclusion": "The target's band of the antidiagonal is less than or equal to the band of phi, which is the same direction as the source inequality B_phi(t) >= B_a(t).",
+      "correspondence": "One-based paper cells correspond to Fin values plus one, so the target antidiagonal is exactly the paper's a(i,j)=i+j under that coordinate map. The additive offset is absorbed by the separately quantified median ka.",
+      "definitions": "The target uses Fin m × Fin n with zero-based coordinates, adds one in antidiagonal, defines Manhattan-distance-one adjacency, counts strict sides of an integer median, and uses natAbs distance at most t minus one.",
+      "hypotheses": "The target assumes natural dimensions with 1 <= n <= m and quantifies every integer-valued function whose values differ by at most one on every horizontal or vertical edge.",
+      "reviewer": "site-review-yy7hqjShEQrz1PlkbKoVBCHJeHCTUFFIxfegah2gZ_4",
+      "scope": "This item covers the rectangular-grid termwise band question in the paragraph after Conjecture 4.6 and does not claim the paper's abstract nu-chain conjecture or the separate dispersion inequality as its target.",
+      "source_statement": "The paper's paragraph after Conjecture 4.6 asks for B_phi(t) >= B_a(t) for every positive t, with each band centred at a median of the corresponding integer 1-Lipschitz function."
+    },
+    "dependencies": "The review depends on the cited arXiv v2 text, the frozen README and Target.lean, the accepted identity coordinates, and the same-version KaTeX render record; no unregistered theorem or proof is used.",
+    "domains": "All dimensions are natural with n positive and n no larger than m, grid values and medians are integers, and the band parameter is a natural t constrained by 1 <= t.",
+    "nonvacuity": "For m=n=1, a constant integer function on the unique cell satisfies the adjacency condition vacuously. Choosing the corresponding cell value as each function's median gives equality.",
+    "preparer": "site-publication-bb2aa77cff0f9d9efd47a19312ff5c3549e28080",
+    "reviewer": "site-review-yy7hqjShEQrz1PlkbKoVBCHJeHCTUFFIxfegah2gZ_4",
+    "source_sha256": "8eb741e6991347f47ad8a6e2571ddccd7858e7f2f141b69c1813b639ddd8d2c1",
+    "target_digest": "17158fd1930aa81b4fd65e3b1d7c3caf0baec3b2636f0a8a5376c06215eff44f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chakshu Gupta"
+    ],
+    "locator": "§4, printed and PDF p. 16, fixed text lines 827–834. The paragraph immediately after Conjecture 4.6 begins “Exhaustive enumeration confirms the conjecture” and states $B_\\varphi(t)\\ge B_a(t)$. The grid is defined in §2, p. 2. The grid-function domain and orientation are set out in §4, pp. 14–15, and $a(i,j)=i+j$ is given at the top of p. 16.",
+    "path": "README.md",
+    "prior_credit": "Gupta proposes the band inequality as a termwise strengthening in the paragraph immediately after Conjecture 4.6 and reports confirmation in every case examined.",
+    "revision": "bb2aa77cff0f9d9efd47a19312ff5c3549e28080",
+    "sha256": "8eb741e6991347f47ad8a6e2571ddccd7858e7f2f141b69c1813b639ddd8d2c1"
+  },
+  "source_digest": "8eb741e6991347f47ad8a6e2571ddccd7858e7f2f141b69c1813b639ddd8d2c1",
+  "sources": {
+    "README.md": {
+      "sha256": "8eb741e6991347f47ad8a6e2571ddccd7858e7f2f141b69c1813b639ddd8d2c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Adjacent cells have Manhattan distance one. -/\ndef GuptaMedianBand.Adjacent {m n : ℕ} (u v : Fin m × Fin n) : Prop :=\n  Int.natAbs ((u.1.val : ℤ) - (v.1.val : ℤ)) +\n      Int.natAbs ((u.2.val : ℤ) - (v.2.val : ℤ)) = 1\n\n/-- The sum of the two one-based grid coordinates. -/\ndef GuptaMedianBand.antidiagonal {m n : ℕ} (v : Fin m × Fin n) : ℤ :=\n  ((v.1.val : ℤ) + 1) + ((v.2.val : ℤ) + 1)\n\n/-- An integer median has at most half the cells strictly on either side. -/\ndef GuptaMedianBand.IsMedian {m n : ℕ} (f : Fin m × Fin n → ℤ) (k : ℤ) : Prop :=\n  2 * (Finset.univ.filter (fun v => f v < k)).card ≤ m * n ∧\n    2 * (Finset.univ.filter (fun v => k < f v)).card ≤ m * n\n\n/-- Count cells within integer distance at most t − 1 of the chosen centre. -/\ndef GuptaMedianBand.band {m n : ℕ} (f : Fin m × Fin n → ℤ) (k : ℤ) (t : ℕ) : ℕ :=\n  (Finset.univ.filter (fun v => Int.natAbs (f v - k) ≤ t - 1)).card\n\n/-- Gupta's band inequality from the paragraph after Conjecture 4.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 1 ≤ n → n ≤ m →\n    ∀ (φ : Fin m × Fin n → ℤ),\n      (∀ u v, GuptaMedianBand.Adjacent u v → Int.natAbs (φ u - φ v) ≤ 1) →\n      ∀ (kφ ka : ℤ), GuptaMedianBand.IsMedian φ kφ →\n        GuptaMedianBand.IsMedian (GuptaMedianBand.antidiagonal (m := m) (n := n)) ka →\n        ∀ (t : ℕ), 1 ≤ t →\n          GuptaMedianBand.band (GuptaMedianBand.antidiagonal (m := m) (n := n)) ka t ≤\n            GuptaMedianBand.band φ kφ t\n",
+    "state": "preparing",
+    "target_digest": "17158fd1930aa81b4fd65e3b1d7c3caf0baec3b2636f0a8a5376c06215eff44f"
+  },
+  "target_id": "proposition"
+}
