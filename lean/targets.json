@@ -24,6 +24,30 @@
           "value": "该不等式若成立，反对角线函数 $a$ 就会使每个以中位数为中心的带内格点数达到最小。若 $k$ 是 $f$ 的整数中位数，则对正整数 $t$ 求和 $mn-B_{f,k}(t)$ 得到 $\\operatorname{disp}(f)$，由此可推出不等式 (4) 中的离散度上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive-width hypothesis prevents natural subtraction underflow in t - 1, while m=n=1 and a constant function give a concrete admissible boundary instance with equal bands.",
+        "correspondence": {
+          "conclusion": "The target's band of the antidiagonal is less than or equal to the band of phi, which is the same direction as the source inequality B_phi(t) >= B_a(t).",
+          "correspondence": "One-based paper cells correspond to Fin values plus one, so the target antidiagonal is exactly the paper's a(i,j)=i+j under that coordinate map. The additive offset is absorbed by the separately quantified median ka.",
+          "definitions": "The target uses Fin m × Fin n with zero-based coordinates, adds one in antidiagonal, defines Manhattan-distance-one adjacency, counts strict sides of an integer median, and uses natAbs distance at most t minus one.",
+          "hypotheses": "The target assumes natural dimensions with 1 <= n <= m and quantifies every integer-valued function whose values differ by at most one on every horizontal or vertical edge.",
+          "reviewer": "site-review-yy7hqjShEQrz1PlkbKoVBCHJeHCTUFFIxfegah2gZ_4",
+          "scope": "This item covers the rectangular-grid termwise band question in the paragraph after Conjecture 4.6 and does not claim the paper's abstract nu-chain conjecture or the separate dispersion inequality as its target.",
+          "source_statement": "The paper's paragraph after Conjecture 4.6 asks for B_phi(t) >= B_a(t) for every positive t, with each band centred at a median of the corresponding integer 1-Lipschitz function."
+        },
+        "dependencies": "The review depends on the cited arXiv v2 text, the frozen README and Target.lean, the accepted identity coordinates, and the same-version KaTeX render record; no unregistered theorem or proof is used.",
+        "domains": "All dimensions are natural with n positive and n no larger than m, grid values and medians are integers, and the band parameter is a natural t constrained by 1 <= t.",
+        "evidence": {
+          "audit_sha256": "69b97a027aee771141de23fcaada9429dd3b9ad44da797c5681c7f18f404c65d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "515bba5cb8cc492bd557f9f3895e6664cf2137080bbe8f95f7eb998ebf037334"
+        },
+        "nonvacuity": "For m=n=1, a constant integer function on the unique cell satisfies the adjacency condition vacuously. Choosing the corresponding cell value as each function's median gives equality.",
+        "preparer": "site-publication-bb2aa77cff0f9d9efd47a19312ff5c3549e28080",
+        "reviewer": "site-review-yy7hqjShEQrz1PlkbKoVBCHJeHCTUFFIxfegah2gZ_4",
+        "source_sha256": "8eb741e6991347f47ad8a6e2571ddccd7858e7f2f141b69c1813b639ddd8d2c1",
+        "target_digest": "17158fd1930aa81b4fd65e3b1d7c3caf0baec3b2636f0a8a5376c06215eff44f"
+      },
       "source": {
         "authors": [
           "Chakshu Gupta"
@@ -34,7 +58,7 @@
         "revision": "bb2aa77cff0f9d9efd47a19312ff5c3549e28080",
         "sha256": "8eb741e6991347f47ad8a6e2571ddccd7858e7f2f141b69c1813b639ddd8d2c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17158fd1930aa81b4fd65e3b1d7c3caf0baec3b2636f0a8a5376c06215eff44f"
     }
   }
