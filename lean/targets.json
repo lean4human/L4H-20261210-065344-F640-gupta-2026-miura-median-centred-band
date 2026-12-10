@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065344-F640-gupta-2026-miura-median-centred-band",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such grid and function $\\varphi$, is it true that for any integer median $k_\\varphi$ of $\\varphi$, any integer median $k_a$ of $a$, and every integer $t\\ge 1$,\n\n$$B_{\\varphi,k_\\varphi}(t)\\ge B_{a,k_a}(t)?$$",
+          "title": "Gupta’s median-centred band inequality on rectangular grids",
+          "value": "The inequality would make the antidiagonal function $a$ a minimizer of the number of cells in each median-centred band. Summing $mn-B_{f,k}(t)$ over the positive integers $t$, for an integer median $k$ of $f$, gives $\\operatorname{disp}(f)$ and would yield the dispersion bound in inequality (4)."
+        },
+        "zh": {
+          "statement": "对每个这样的网格和函数 $\\varphi$，任取 $\\varphi$ 的整数中位数 $k_\\varphi$ 和 $a$ 的整数中位数 $k_a$，是否对每个整数 $t\\ge 1$ 都有\n\n$$B_{\\varphi,k_\\varphi}(t)\\ge B_{a,k_a}(t)\\text{？}$$",
+          "title": "Gupta 的矩形网格中位数中心带不等式",
+          "value": "该不等式若成立，反对角线函数 $a$ 就会使每个以中位数为中心的带内格点数达到最小。若 $k$ 是 $f$ 的整数中位数，则对正整数 $t$ 求和 $mn-B_{f,k}(t)$ 得到 $\\operatorname{disp}(f)$，由此可推出不等式 (4) 中的离散度上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chakshu Gupta"
+        ],
+        "locator": "§4, printed and PDF p. 16, fixed text lines 827–834. The paragraph immediately after Conjecture 4.6 begins “Exhaustive enumeration confirms the conjecture” and states $B_\\varphi(t)\\ge B_a(t)$. The grid is defined in §2, p. 2. The grid-function domain and orientation are set out in §4, pp. 14–15, and $a(i,j)=i+j$ is given at the top of p. 16.",
+        "path": "README.md",
+        "prior_credit": "Gupta proposes the band inequality as a termwise strengthening in the paragraph immediately after Conjecture 4.6 and reports confirmation in every case examined.",
+        "revision": "bb2aa77cff0f9d9efd47a19312ff5c3549e28080",
+        "sha256": "8eb741e6991347f47ad8a6e2571ddccd7858e7f2f141b69c1813b639ddd8d2c1"
+      },
+      "state": "preparing",
+      "target_digest": "17158fd1930aa81b4fd65e3b1d7c3caf0baec3b2636f0a8a5376c06215eff44f"
+    }
+  }
 }
